@@ -17,20 +17,23 @@
     });
   }
 
+  var nav = document.querySelector('.nav');
+  if (nav) {
+    var onNav = function () { nav.classList.toggle('scrolled', window.scrollY > 24); };
+    window.addEventListener('scroll', onNav, { passive: true }); onNav();
+  }
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Moment signature : l'architecture glisse lentement, le cercle lime respire.
+  // Moment signature : le portrait éditorial glisse lentement au scroll.
   if (!reduced) {
-    var archi = document.querySelector('.hero-archi');
-    var circle = document.querySelector('.lime-circle');
+    var archi = document.querySelector('.hero-portrait');
     var ticking = false;
     var onScroll = function () {
       if (ticking) return;
       ticking = true;
       requestAnimationFrame(function () {
         var y = Math.min(window.scrollY, 700);
-        if (archi) archi.style.transform = 'translateY(' + (y * 0.055) + 'px)';
-        if (circle) circle.style.transform = 'translateY(' + (y * -0.04) + 'px) scale(' + (1 + y * 0.00012) + ')';
+        if (archi) archi.style.transform = 'translateY(' + (y * 0.03) + 'px)';
         ticking = false;
       });
     };
