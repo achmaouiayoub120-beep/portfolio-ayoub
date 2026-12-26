@@ -66,6 +66,24 @@
       heroVideo.removeAttribute('autoplay');
       heroVideo.pause();
     } else {
+      // Vidéo HD livrée en parts <90 Ko (limite d'upload du connecteur),
+      // réassemblée en Blob côté navigateur. Poster affiché en attendant.
+      var useWebm = !!heroVideo.canPlayType('video/webm; codecs="vp9"');
+      var ext = useWebm ? 'webm' : 'mp4';
+      var count = parseInt(heroVideo.getAttribute('data-' + ext + '-parts'), 10);
+      var urls = [];
+      for (var i = 0; i < count; i++) {
+        urls.push('assets/hero-parts/hero-hd.' + ext + '.' + (i < 10 ? '0' : '') + i);
+      }
+      Promise.all(urls.map(function (u) {
+        return fetch(u).then(function (r) {
+          if (!r.ok) throw new Error(u);
+          return r.arrayBuffer();
+        });
+      })).then(function (chunks) {
+        heroVideo.src = URL.createObjectURL(new Blob(chunks, { type: 'video/' + ext }));
+        if (!document.hidden) playHero();
+      }).catch(function () { /* poster statique en secours */ });
       var playHero = function () { var p = heroVideo.play(); if (p) p.catch(function () {}); };
       if ('IntersectionObserver' in window) {
         new IntersectionObserver(function (entries) {
