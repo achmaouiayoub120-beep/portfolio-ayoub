@@ -57,20 +57,20 @@
     }
   }
 
-  // Vidéo boucle transition : poster statique si reduced-motion / économie de données,
+  // Vidéo boucle background hero : poster statique si reduced-motion / économie de données,
   // pause hors viewport et onglet masqué.
-  var transitionVideo = document.getElementById('transition-video');
-  if (transitionVideo) {
+  var heroVideo = document.getElementById('hero-video');
+  if (heroVideo) {
     var saveData = navigator.connection && navigator.connection.saveData;
     if (reduced || saveData) {
-      transitionVideo.removeAttribute('autoplay');
-      transitionVideo.pause();
+      heroVideo.removeAttribute('autoplay');
+      heroVideo.pause();
     } else {
       // Vidéo HD livrée en parts <90 Ko (limite d'upload du connecteur),
       // réassemblée en Blob côté navigateur. Poster affiché en attendant.
-      var useWebm = !!transitionVideo.canPlayType('video/webm; codecs="vp9"');
+      var useWebm = !!heroVideo.canPlayType('video/webm; codecs="vp9"');
       var ext = useWebm ? 'webm' : 'mp4';
-      var count = parseInt(transitionVideo.getAttribute('data-' + ext + '-parts'), 10);
+      var count = parseInt(heroVideo.getAttribute('data-' + ext + '-parts'), 10);
       var urls = [];
       for (var i = 0; i < count; i++) {
         urls.push('assets/transition-parts/transition.' + ext + '.' + (i < 10 ? '0' : '') + i);
@@ -81,20 +81,20 @@
           return r.arrayBuffer();
         });
       })).then(function (chunks) {
-        transitionVideo.src = URL.createObjectURL(new Blob(chunks, { type: 'video/' + ext }));
-        if (!document.hidden) playTransition();
+        heroVideo.src = URL.createObjectURL(new Blob(chunks, { type: 'video/' + ext }));
+        if (!document.hidden) playHero();
       }).catch(function () { /* poster statique en secours */ });
-      var playTransition = function () { var p = transitionVideo.play(); if (p) p.catch(function () {}); };
+      var playHero = function () { var p = heroVideo.play(); if (p) p.catch(function () {}); };
       if ('IntersectionObserver' in window) {
         new IntersectionObserver(function (entries) {
           entries.forEach(function (entry) {
-            if (entry.isIntersecting && !document.hidden) playTransition();
-            else transitionVideo.pause();
+            if (entry.isIntersecting && !document.hidden) playHero();
+            else heroVideo.pause();
           });
-        }, { threshold: 0.05 }).observe(transitionVideo);
+        }, { threshold: 0.05 }).observe(heroVideo);
       }
       document.addEventListener('visibilitychange', function () {
-        if (document.hidden) transitionVideo.pause(); else playTransition();
+        if (document.hidden) heroVideo.pause(); else playHero();
       });
     }
   }

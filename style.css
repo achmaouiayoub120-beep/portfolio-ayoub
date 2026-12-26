@@ -465,3 +465,23 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opa
 }
 .brand-logo{width:38px;height:38px;display:block}
 .footer-logo{width:54px;height:54px;display:block;margin-bottom:22px}
+
+/* ---------- Vidéo background hero (retour demandé) ---------- */
+.hero{width:100vw;left:50%;transform:translateX(-50%);max-width:none;overflow:hidden;
+  padding-left:max(var(--pad),calc((100vw - var(--max))/2 + var(--pad)));
+  padding-right:max(var(--pad),calc((100vw - var(--max))/2 + var(--pad)));padding-bottom:72px}
+.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% center;z-index:0;
+  filter:saturate(1.15) contrast(1.05)}
+.hero-veil{position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(90deg,rgba(244,241,234,.86) 0%,rgba(244,241,234,.66) 34%,rgba(244,241,234,.20) 58%,rgba(244,241,234,0) 80%),
+             linear-gradient(180deg,rgba(244,241,234,.35) 0%,rgba(244,241,234,0) 22%,rgba(244,241,234,0) 78%,rgba(244,241,234,.92) 100%)}
+.hero-grid,.hero .proofs{position:relative;z-index:2}
+.hero-loc,.hero-side{z-index:2}
+.hero-loc{right:max(var(--pad),calc((100vw - var(--max))/2 + var(--pad)))}
+.hero-side{left:max(10px,calc((100vw - var(--max))/2 + var(--pad) - 34px))}
+.hero-lead{color:#33332f}
+@media (max-width:680px){
+  .hero{padding-bottom:48px}
+  .hero-video{object-position:32% center}
+  .hero-veil{background:linear-gradient(180deg,rgba(244,241,234,.74) 0%,rgba(244,241,234,.50) 38%,rgba(244,241,234,.16) 68%,rgba(244,241,234,.94) 100%)}
+}
