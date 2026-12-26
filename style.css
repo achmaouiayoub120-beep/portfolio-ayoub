@@ -502,3 +502,9 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opa
   .about-video{object-position:62% center}
   .about-veil{background:linear-gradient(180deg,rgba(244,241,234,.94) 0%,rgba(244,241,234,.72) 34%,rgba(244,241,234,.58) 68%,rgba(244,241,234,.94) 100%)}
 }
+
+/* ---------- Carousel : logos en couleurs originales au survol ---------- */
+.tech-item img{transition:filter .35s ease,opacity .35s ease,transform .35s ease}
+.tech-item:hover,.tech-item:active{background:#fff;border-color:var(--black);
+  box-shadow:0 18px 38px rgba(17,17,16,.14)}
+.tech-item:hover img,.tech-item:active img{filter:none;opacity:1;transform:scale(1.14)}
