@@ -57,44 +57,60 @@
     }
   }
 
-  // Vidéo boucle background hero : poster statique si reduced-motion / économie de données,
-  // pause hors viewport et onglet masqué.
-  var heroVideo = document.getElementById('hero-video');
-  if (heroVideo) {
+  // Vidéos boucle background (hero + 04 À propos, même fichier) : téléchargées
+  // une seule fois en parts, un seul Blob partagé par les deux <video>.
+  // Poster statique si reduced-motion / économie de données, pause hors viewport.
+  var bgVideos = Array.prototype.slice.call(document.querySelectorAll('.bg-video'));
+  if (bgVideos.length) {
     var saveData = navigator.connection && navigator.connection.saveData;
     if (reduced || saveData) {
-      heroVideo.removeAttribute('autoplay');
-      heroVideo.pause();
+      bgVideos.forEach(function (v) { v.removeAttribute('autoplay'); v.pause(); });
     } else {
-      // Vidéo HD livrée en parts <90 Ko (limite d'upload du connecteur),
-      // réassemblée en Blob côté navigateur. Poster affiché en attendant.
-      var useWebm = !!heroVideo.canPlayType('video/webm; codecs="vp9"');
+      var first = bgVideos[0];
+      var useWebm = !!first.canPlayType('video/webm; codecs="vp9"');
       var ext = useWebm ? 'webm' : 'mp4';
-      var count = parseInt(heroVideo.getAttribute('data-' + ext + '-parts'), 10);
+      var count = parseInt(first.getAttribute('data-' + ext + '-parts'), 10);
       var urls = [];
       for (var i = 0; i < count; i++) {
         urls.push('assets/transition-parts/transition.' + ext + '.' + (i < 10 ? '0' : '') + i);
       }
+      var playVideo = function (v) { var pr = v.play(); if (pr) pr.catch(function () {}); };
+      var inView = function (v) {
+        var r = v.getBoundingClientRect();
+        return r.bottom > 0 && r.top < window.innerHeight;
+      };
       Promise.all(urls.map(function (u) {
         return fetch(u).then(function (r) {
           if (!r.ok) throw new Error(u);
           return r.arrayBuffer();
         });
       })).then(function (chunks) {
-        heroVideo.src = URL.createObjectURL(new Blob(chunks, { type: 'video/' + ext }));
-        if (!document.hidden) playHero();
+        var blobUrl = URL.createObjectURL(new Blob(chunks, { type: 'video/' + ext }));
+        bgVideos.forEach(function (v) {
+          v.src = blobUrl;
+          // À propos démarre à mi-boucle : même vidéo, moment différent du hero.
+          if (v.id === 'about-video') {
+            v.addEventListener('loadedmetadata', function () {
+              if (v.duration && isFinite(v.duration)) v.currentTime = v.duration / 2;
+            }, { once: true });
+          }
+          if (!document.hidden && inView(v)) playVideo(v);
+        });
       }).catch(function () { /* poster statique en secours */ });
-      var playHero = function () { var p = heroVideo.play(); if (p) p.catch(function () {}); };
       if ('IntersectionObserver' in window) {
-        new IntersectionObserver(function (entries) {
+        var videoIo = new IntersectionObserver(function (entries) {
           entries.forEach(function (entry) {
-            if (entry.isIntersecting && !document.hidden) playHero();
-            else heroVideo.pause();
+            if (entry.isIntersecting && !document.hidden) playVideo(entry.target);
+            else entry.target.pause();
           });
-        }, { threshold: 0.05 }).observe(heroVideo);
+        }, { threshold: 0.05 });
+        bgVideos.forEach(function (v) { videoIo.observe(v); });
       }
       document.addEventListener('visibilitychange', function () {
-        if (document.hidden) heroVideo.pause(); else playHero();
+        bgVideos.forEach(function (v) {
+          if (document.hidden) v.pause();
+          else if (inView(v)) playVideo(v);
+        });
       });
     }
   }
