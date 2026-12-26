@@ -317,6 +317,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opa
 .card-media .proof-shot{position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:cover;object-position:top center;
   opacity:0;transform:scale(1.035);transition:opacity .65s ease,transform .8s cubic-bezier(.2,.7,.2,1);filter:saturate(.94) contrast(1.03)}
 .card:hover .proof-shot,.card:focus-within .proof-shot{opacity:1;transform:scale(1)}
+.card-media .proof-shot.proof-board{object-fit:contain;object-position:center;background:#e8edf2}
 .proof-label{position:absolute;top:20px;right:20px;z-index:3;background:var(--ivory);color:var(--black);border:1.5px solid var(--black);
   border-radius:999px;padding:6px 12px;font-family:var(--font-display);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
   opacity:0;transform:translateY(-6px);transition:opacity .35s ease,transform .35s ease}
@@ -441,6 +442,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opa
 @media (max-width:680px){
   .card-media .proof-shot{opacity:1;transform:none;clip-path:inset(0 0 0 56%);border-left:3px solid var(--lime)}
   .proof-label{opacity:1;transform:none;top:14px;right:14px;font-size:10px;padding:5px 9px}
+  .card:has(>.card-media.has-proof) .card-overlay{max-width:52%}
   .card-wide:has(>.card-media.has-proof) .card-overlay{max-width:34%}
   .card-wide:has(>.card-media.has-proof) .card-overlay h3{font-size:20px;line-height:1.08}
   .card-wide .card-tag{display:none}
