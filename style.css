@@ -438,14 +438,14 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opa
 
 /* ---------- Hero background vidéo boucle Atlas Noir ---------- */
 .hero-bg{position:absolute;inset:0;left:50%;transform:translateX(-50%);width:100vw;overflow:hidden;z-index:0;pointer-events:none}
-.hero-bg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 42%}
+.hero-bg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 42%;filter:saturate(1.18) contrast(1.06)}
 .hero-bg-veil{position:absolute;inset:0;background:
-  linear-gradient(90deg,rgba(244,241,234,.88) 0%,rgba(244,241,234,.72) 42%,rgba(244,241,234,.38) 72%,rgba(244,241,234,.55) 100%),
-  linear-gradient(180deg,rgba(244,241,234,.55) 0%,rgba(244,241,234,0) 26%,rgba(244,241,234,0) 68%,var(--ivory) 100%)}
+  linear-gradient(90deg,rgba(244,241,234,.6) 0%,rgba(244,241,234,.4) 38%,rgba(244,241,234,.07) 68%,rgba(244,241,234,.16) 100%),
+  linear-gradient(180deg,rgba(244,241,234,.32) 0%,rgba(244,241,234,0) 30%,rgba(244,241,234,0) 74%,var(--ivory) 100%)}
 .hero>*:not(.hero-bg){position:relative;z-index:1}
 @media (max-width:680px){
   .hero-bg-veil{background:
-    linear-gradient(180deg,rgba(244,241,234,.9) 0%,rgba(244,241,234,.78) 46%,rgba(244,241,234,.55) 74%,var(--ivory) 100%)}
+    linear-gradient(180deg,rgba(244,241,234,.68) 0%,rgba(244,241,234,.48) 42%,rgba(244,241,234,.24) 72%,var(--ivory) 100%)}
 }
 .brand-logo{width:38px;height:38px;display:block}
 .footer-logo{width:54px;height:54px;display:block;margin-bottom:22px}
