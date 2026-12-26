@@ -57,6 +57,30 @@
     }
   }
 
+  // Vidéo boucle hero : poster statique si reduced-motion / économie de données,
+  // pause hors viewport et onglet masqué.
+  var heroVideo = document.getElementById('hero-video');
+  if (heroVideo) {
+    var saveData = navigator.connection && navigator.connection.saveData;
+    if (reduced || saveData) {
+      heroVideo.removeAttribute('autoplay');
+      heroVideo.pause();
+    } else {
+      var playHero = function () { var p = heroVideo.play(); if (p) p.catch(function () {}); };
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting && !document.hidden) playHero();
+            else heroVideo.pause();
+          });
+        }, { threshold: 0.05 }).observe(heroVideo);
+      }
+      document.addEventListener('visibilitychange', function () {
+        if (document.hidden) heroVideo.pause(); else playHero();
+      });
+    }
+  }
+
   var items = document.querySelectorAll('.reveal');
   if (reduced || !('IntersectionObserver' in window)) {
     items.forEach(function (el) { el.classList.add('in'); });

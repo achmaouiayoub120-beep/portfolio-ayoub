@@ -435,3 +435,15 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opa
   .card-media .proof-shot{opacity:1;transform:none;clip-path:inset(0 0 0 56%);border-left:3px solid var(--lime)}
   .proof-label{opacity:1;transform:none;top:14px;right:14px;font-size:10px;padding:5px 9px}
 }
+
+/* ---------- Hero background vidéo boucle Atlas Noir ---------- */
+.hero-bg{position:absolute;inset:0;left:50%;transform:translateX(-50%);width:100vw;overflow:hidden;z-index:0;pointer-events:none}
+.hero-bg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 42%}
+.hero-bg-veil{position:absolute;inset:0;background:
+  linear-gradient(90deg,rgba(244,241,234,.88) 0%,rgba(244,241,234,.72) 42%,rgba(244,241,234,.38) 72%,rgba(244,241,234,.55) 100%),
+  linear-gradient(180deg,rgba(244,241,234,.55) 0%,rgba(244,241,234,0) 26%,rgba(244,241,234,0) 68%,var(--ivory) 100%)}
+.hero>*:not(.hero-bg){position:relative;z-index:1}
+@media (max-width:680px){
+  .hero-bg-veil{background:
+    linear-gradient(180deg,rgba(244,241,234,.9) 0%,rgba(244,241,234,.78) 46%,rgba(244,241,234,.55) 74%,var(--ivory) 100%)}
+}
