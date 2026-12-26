@@ -340,6 +340,10 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opa
 .case-facts div:first-child{border-left:0;padding-left:0}
 .case-facts strong{display:block;font-family:var(--font-display);font-size:clamp(34px,4vw,56px);line-height:1;color:var(--lime)}
 .case-facts span{display:block;color:#d8d8cf;font-size:13.5px;line-height:1.45;margin-top:9px}
+.case-shot{margin:46px 0 0;border:1px solid var(--line-dark);border-radius:22px;padding:14px;background:#151513}
+.case-shot img{display:block;width:100%;height:auto;border-radius:14px}
+.case-shot figcaption{display:flex;gap:16px;align-items:baseline;color:#c9c9c0;margin-top:14px;padding:0 4px 2px;font-size:15px}
+.case-shot figcaption span{flex:none;font-family:var(--font-display);font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--black);background:var(--lime);border-radius:999px;padding:6px 11px}
 .pipeline-figure{margin:54px 0 8px;border:1px solid var(--line-dark);border-radius:22px;padding:30px clamp(18px,4vw,48px) 24px;
   background:radial-gradient(720px 300px at 18% 50%,rgba(178,232,28,.13),transparent 65%),#151513}
 .zellige-pipeline{display:block;width:100%;height:auto;overflow:visible}
@@ -411,6 +415,9 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opa
   .case-facts div:nth-child(odd){border-left:0;padding-left:0}
   .case-facts div:nth-child(4){border-left:1px solid var(--line-dark);padding-left:14px}
   .case-facts div:last-child{grid-column:1/-1;border-left:0;padding-left:0}
+  .case-shot{margin-top:34px;padding:9px;border-radius:16px}
+  .case-shot img{border-radius:10px}
+  .case-shot figcaption{flex-wrap:wrap;gap:9px;font-size:14px}
   .pipeline-figure{padding:18px 10px 18px;border-radius:16px}
   .pipeline-figure figcaption{padding:0 8px}
   .stage{grid-template-columns:48px minmax(0,1fr);gap:16px;padding:18px 0}
@@ -434,6 +441,9 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opa
 @media (max-width:680px){
   .card-media .proof-shot{opacity:1;transform:none;clip-path:inset(0 0 0 56%);border-left:3px solid var(--lime)}
   .proof-label{opacity:1;transform:none;top:14px;right:14px;font-size:10px;padding:5px 9px}
+  .card-wide:has(>.card-media.has-proof) .card-overlay{max-width:34%}
+  .card-wide:has(>.card-media.has-proof) .card-overlay h3{font-size:20px;line-height:1.08}
+  .card-wide .card-tag{display:none}
 }
 
 /* ---------- Hero background vidéo boucle Atlas Noir ---------- */
