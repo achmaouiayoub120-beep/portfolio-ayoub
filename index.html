@@ -19,7 +19,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23111111'/%3E%3Ctext x='50' y='68' font-family='Georgia,serif' font-size='52' fill='%23f4f1ea' text-anchor='middle'%3EAA%3C/text%3E%3Ccircle cx='84' cy='78' r='7' fill='%23b2e81c'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Ayoub Achmaoui","jobTitle":"Étudiant Bachelor CSTC — Cybersécurité, Cloud, DevSecOps","email":"achmaouiayoub120@gmail.com","telephone":"+212629149533","address":{"@type":"PostalAddress","addressLocality":"El Jadida","addressCountry":"MA"},"sameAs":["https://github.com/achmaouiayoub120-beep","https://www.linkedin.com/in/ayoub-achmaoui-47421133b"]}
@@ -109,8 +109,10 @@
       </article>
 
       <article class="card reveal">
-        <div class="card-media">
+        <div class="card-media has-proof">
           <img src="assets/cover-agdal.webp" alt="Porte de kasbah marocaine reliée par un réseau lime à des bâtiments d'entreprise" width="1200" height="571" loading="lazy">
+          <img class="proof-shot" src="assets/proof-agdal.webp" alt="Capture réelle de la page d’accueil du site AGDAL IT" width="1100" height="646" loading="lazy">
+          <span class="proof-label">Capture réelle · site live</span>
           <div class="card-overlay"><h3>AGDAL IT</h3><p>Co-fondateur — Cybersécurité &amp; Cloud</p></div>
           <span class="card-arrow" aria-hidden="true">↗</span>
         </div>
@@ -149,8 +151,10 @@
       </article>
 
       <article class="card reveal">
-        <div class="card-media">
+        <div class="card-media has-proof">
           <img src="assets/cover-wa-perfumes.webp" alt="Flacon de parfum noir sur socle de zellige, ombre de moucharabieh et reflet lime" width="1200" height="571" loading="lazy">
+          <img class="proof-shot" src="assets/proof-wa-perfumes.webp" alt="Capture réelle de la page d’accueil de la boutique WA Perfumes" width="1100" height="646" loading="lazy">
+          <span class="proof-label">Capture réelle · site live</span>
           <div class="card-overlay"><h3>WA Perfumes</h3><p>E-commerce — 32 produits, mobile-first</p></div>
           <span class="card-arrow" aria-hidden="true">↗</span>
         </div>
@@ -185,6 +189,71 @@
   </div>
 </section>
 
+
+<!-- ================= CASE STUDY OMNIPAY ================= -->
+<section class="case-study" id="omnipay" aria-labelledby="omnipay-title">
+  <div class="case-inner">
+    <header class="case-head reveal">
+      <p class="section-num case-num">01 bis / Case study</p>
+      <h2 id="omnipay-title">OmniPay, du zellige<br><em>au pipeline.</em></h2>
+      <p>Simulation académique de néobanque Zero-Trust, équipe de 6. Mon périmètre P1 : concevoir et faire passer la chaîne de livraison Jenkins — les étapes 1 à 8 — avec des contrôles de sécurité bloquants, pas décoratifs.</p>
+    </header>
+
+    <div class="case-facts reveal" aria-label="Résultats vérifiés du build Jenkins numéro 23">
+      <div><strong>#23</strong><span>build Jenkins vert<br>23 décembre 2026</span></div>
+      <div><strong>158</strong><span>tests automatisés<br>73 JUnit + 85 Vitest</span></div>
+      <div><strong>0</strong><span>fuite détectée<br>Gitleaks</span></div>
+      <div><strong>0</strong><span>CRITICAL / HIGH<br>scan Trivy</span></div>
+      <div><strong>4/4</strong><span>SBOM signés<br>Syft + Cosign vérifiés</span></div>
+    </div>
+
+    <figure class="pipeline-figure reveal">
+      <svg class="zellige-pipeline" viewBox="0 0 1200 250" role="img" aria-labelledby="pipeline-svg-title pipeline-svg-desc">
+        <title id="pipeline-svg-title">Motif zellige se transformant en pipeline de livraison</title>
+        <desc id="pipeline-svg-desc">Des étoiles géométriques marocaines se déploient en nœuds reliés, représentant les onze étapes du pipeline Jenkins OmniPay.</desc>
+        <defs>
+          <g id="zstar"><polygon points="0,-34 8,-10 30,-22 17,-3 36,0 17,3 30,22 8,10 0,34 -8,10 -30,22 -17,3 -36,0 -17,-3 -30,-22 -8,-10"/></g>
+        </defs>
+        <path class="pipe-line" d="M70 125 C250 40 390 210 575 125 S900 40 1130 125"/>
+        <g class="zellige-stars">
+          <g transform="translate(105 125) scale(1.25)"><use href="#zstar" class="zstar z1"/></g>
+          <g transform="translate(255 82) scale(1.02)"><use href="#zstar" class="zstar z2"/></g>
+          <g transform="translate(405 168) scale(.82)"><use href="#zstar" class="zstar z3"/></g>
+          <g transform="translate(555 125) scale(.62)"><use href="#zstar" class="zstar z4"/></g>
+        </g>
+        <g class="pipe-nodes">
+          <circle cx="690" cy="92" r="10"/><circle cx="790" cy="150" r="10"/><circle cx="890" cy="92" r="10"/><circle cx="990" cy="150" r="10"/><circle cx="1090" cy="112" r="13"/>
+        </g>
+        <g class="pipe-labels"><text x="70" y="225">ZELLIGE</text><text x="1015" y="225">PIPELINE</text></g>
+      </svg>
+      <figcaption>Le motif n’est pas un décor : chaque étoile devient un nœud, chaque nœud un contrôle. La sécurité est dans la géométrie du système.</figcaption>
+    </figure>
+
+    <ol class="pipeline-stages">
+      <li class="stage is-validated"><span>01</span><div><h3>Checkout SCM</h3><p>Récupération du code source versionné.</p></div><em>Build #23 validé</em></li>
+      <li class="stage is-validated"><span>02</span><div><h3>Secret Scan — Gitleaks</h3><p>Recherche de secrets avant tout build.</p></div><em>0 fuite</em></li>
+      <li class="stage is-validated"><span>03</span><div><h3>Dockerfile Lint — Hadolint</h3><p>Contrôle des 4 Dockerfiles du projet.</p></div><em>4/4 validés</em></li>
+      <li class="stage is-validated"><span>04</span><div><h3>Maven Build &amp; Tests</h3><p>73 tests JUnit, 85 tests Vitest, couverture JaCoCo.</p></div><em>158 tests</em></li>
+      <li class="stage is-conditional"><span>05</span><div><h3>SAST — SonarQube</h3><p>Analyse statique et Quality Gate, conditionnées au cluster.</p></div><em>Configuré</em></li>
+      <li class="stage is-validated"><span>06</span><div><h3>SCA — Dependency-Check</h3><p>Gate bloquant sur les vulnérabilités des dépendances.</p></div><em>Gate actif</em></li>
+      <li class="stage is-validated"><span>07</span><div><h3>Docker Build &amp; Trivy</h3><p>Images construites puis scannées avant publication.</p></div><em>0 critique / high</em></li>
+      <li class="stage is-validated"><span>08</span><div><h3>SBOM &amp; signature Cosign</h3><p>Inventaire logiciel Syft, signature et vérification Cosign ; push Harbor si cluster actif.</p></div><em>4/4 vérifiés</em></li>
+      <li class="stage is-conditional"><span>09</span><div><h3>Déploiement Dev</h3><p>Promotion GitOps vers l’environnement de développement.</p></div><em>Conditionnel cluster</em></li>
+      <li class="stage is-conditional"><span>10</span><div><h3>Recette &amp; DAST</h3><p>Promotion recette et audit dynamique OWASP ZAP.</p></div><em>Conditionnel cluster</em></li>
+      <li class="stage is-conditional"><span>11</span><div><h3>Gate Production</h3><p>Validation manuelle avant promotion production.</p></div><em>Conditionnel cluster</em></li>
+    </ol>
+
+    <div class="case-foot reveal">
+      <p><strong>Lecture honnête du résultat.</strong> Le build #23 a validé les gates locaux et sécurité avec le déploiement cluster désactivé. SonarQube et les étapes 9 à 11 sont implémentés dans le Jenkinsfile, mais dépendent de l’infrastructure cluster de l’équipe ; je ne les présente pas comme exécutés ce jour-là.</p>
+      <p class="case-stack">Jenkins · Gitleaks · Hadolint · Maven · SonarQube · Dependency-Check · Docker · Trivy · Syft · Cosign · Harbor · Kubernetes · ArgoCD · Kyverno · Prometheus · Grafana</p>
+      <p class="card-links case-links">
+        <a href="https://github.com/achmaouiayoub120-beep/omnipay-app" target="_blank" rel="noopener">Repo application ↗</a>
+        <a href="https://github.com/achmaouiayoub120-beep/omnipay-gitops" target="_blank" rel="noopener">Repo GitOps ↗</a>
+      </p>
+    </div>
+  </div>
+</section>
+
 <!-- ================= 02 EXPERTISE ================= -->
 <section class="section" id="expertise">
   <div class="section-layout">
@@ -193,14 +262,14 @@
       <h2>Du concept<br><em>à la production.</em></h2>
       <p>Uniquement ce que j'ai pratiqué en projet ou en stage. Le niveau « notions » est indiqué quand c'est le cas.</p>
     </header>
-    <div class="expertise-grid">
-      <article class="exp reveal"><span class="exp-icon" aria-hidden="true">∞</span><h3>DevSecOps / CI-CD</h3><p>Jenkins, GitHub Actions, Docker, Kubernetes, GitOps ArgoCD/Kustomize, Kyverno, Cosign, Harbor, Prometheus, Grafana.</p></article>
-      <article class="exp reveal"><span class="exp-icon" aria-hidden="true">☁</span><h3>Cloud</h3><p>AWS, Azure, GCP (étude comparative et TCO), Vercel, Supabase, SAP Cloud ERP (notions).</p></article>
-      <article class="exp reveal"><span class="exp-icon" aria-hidden="true">⛨</span><h3>Cybersécurité</h3><p>JWT, gestion des rôles (RBAC), cryptographie symétrique, gouvernance, loi 09-08. Certifié Cisco.</p></article>
-      <article class="exp reveal"><span class="exp-icon" aria-hidden="true">⌘</span><h3>Réseaux</h3><p>TCP/IP, adressage IP et sous-réseaux, DNS, DHCP, VLAN, sécurité des réseaux (notions).</p></article>
-      <article class="exp reveal"><span class="exp-icon" aria-hidden="true">▦</span><h3>Systèmes</h3><p>Linux, Windows, Bash, virtualisation, administration système.</p></article>
-      <article class="exp reveal"><span class="exp-icon" aria-hidden="true">&lt;/&gt;</span><h3>Développement</h3><p>Java, TypeScript, Python, PHP, SQL — React, Next.js, Spring Boot, React Native, PostgreSQL, MySQL.</p></article>
-    </div>
+    <ol class="expertise-list">
+      <li class="reveal"><span class="exp-num">01</span><div><h3>DevSecOps / CI-CD</h3><p>Jenkins, GitHub Actions, Docker, Kubernetes, GitOps ArgoCD/Kustomize, Kyverno, Cosign, Harbor, Prometheus, Grafana.</p></div><span class="exp-proof">OmniPay · pipeline 11 étapes</span></li>
+      <li class="reveal"><span class="exp-num">02</span><div><h3>Cloud</h3><p>AWS, Azure, GCP (étude comparative et TCO), Vercel, Supabase, SAP Cloud ERP (notions).</p></div><span class="exp-proof">MaisonNova · étude TCO</span></li>
+      <li class="reveal"><span class="exp-num">03</span><div><h3>Cybersécurité</h3><p>JWT, gestion des rôles (RBAC), cryptographie symétrique, gouvernance, loi 09-08.</p></div><span class="exp-proof">Certifié Cisco · 2026</span></li>
+      <li class="reveal"><span class="exp-num">04</span><div><h3>Réseaux</h3><p>TCP/IP, adressage IP et sous-réseaux, DNS, DHCP, VLAN, sécurité des réseaux (notions).</p></div><span class="exp-proof">AGDAL IT · intégration</span></li>
+      <li class="reveal"><span class="exp-num">05</span><div><h3>Systèmes</h3><p>Linux, Windows, Bash, virtualisation, administration système.</p></div><span class="exp-proof">Pratique projet &amp; stage</span></li>
+      <li class="reveal"><span class="exp-num">06</span><div><h3>Développement</h3><p>Java, TypeScript, Python, PHP, SQL — React, Next.js, Spring Boot, React Native, PostgreSQL, MySQL.</p></div><span class="exp-proof">Sites &amp; systèmes en production</span></li>
+    </ol>
   </div>
 </section>
 
@@ -213,30 +282,30 @@
   </div>
   <div class="carousel" tabindex="0" aria-label="Carousel des technologies, défilement automatique, pause au survol">
     <ul class="carousel-track">
-            <li class="tech-item"><img src="assets/tech/jenkins.svg" alt="" width="44" height="44" loading="lazy"><span>Jenkins</span><small>DevSecOps</small></li>
-            <li class="tech-item"><img src="assets/tech/docker.svg" alt="" width="44" height="44" loading="lazy"><span>Docker</span><small>DevSecOps</small></li>
-            <li class="tech-item"><img src="assets/tech/kubernetes.svg" alt="" width="44" height="44" loading="lazy"><span>Kubernetes</span><small>DevSecOps</small></li>
-            <li class="tech-item"><img src="assets/tech/argocd.svg" alt="" width="44" height="44" loading="lazy"><span>ArgoCD</span><small>GitOps</small></li>
-            <li class="tech-item"><img src="assets/tech/githubactions.svg" alt="" width="44" height="44" loading="lazy"><span>GitHub Actions</span><small>CI/CD</small></li>
-            <li class="tech-item"><img src="assets/tech/git.svg" alt="" width="44" height="44" loading="lazy"><span>Git</span><small>DevSecOps</small></li>
-            <li class="tech-item"><img src="assets/tech/linux.svg" alt="" width="44" height="44" loading="lazy"><span>Linux</span><small>Systèmes</small></li>
-            <li class="tech-item"><img src="assets/tech/amazonwebservices.svg" alt="" width="44" height="44" loading="lazy"><span>AWS</span><small>Cloud</small></li>
-            <li class="tech-item"><img src="assets/tech/azure.svg" alt="" width="44" height="44" loading="lazy"><span>Azure</span><small>Cloud</small></li>
-            <li class="tech-item"><img src="assets/tech/googlecloud.svg" alt="" width="44" height="44" loading="lazy"><span>Google Cloud</span><small>Cloud</small></li>
-            <li class="tech-item"><img src="assets/tech/vercel.svg" alt="" width="44" height="44" loading="lazy"><span>Vercel</span><small>Cloud</small></li>
-            <li class="tech-item"><img src="assets/tech/prometheus.svg" alt="" width="44" height="44" loading="lazy"><span>Prometheus</span><small>Observabilité</small></li>
-            <li class="tech-item"><img src="assets/tech/grafana.svg" alt="" width="44" height="44" loading="lazy"><span>Grafana</span><small>Observabilité</small></li>
-            <li class="tech-item"><img src="assets/tech/java.svg" alt="" width="44" height="44" loading="lazy"><span>Java</span><small>Développement</small></li>
-            <li class="tech-item"><img src="assets/tech/spring.svg" alt="" width="44" height="44" loading="lazy"><span>Spring Boot</span><small>Développement</small></li>
-            <li class="tech-item"><img src="assets/tech/typescript.svg" alt="" width="44" height="44" loading="lazy"><span>TypeScript</span><small>Développement</small></li>
-            <li class="tech-item"><img src="assets/tech/react.svg" alt="" width="44" height="44" loading="lazy"><span>React</span><small>Développement</small></li>
-            <li class="tech-item"><img src="assets/tech/nextjs.svg" alt="" width="44" height="44" loading="lazy"><span>Next.js</span><small>Développement</small></li>
-            <li class="tech-item"><img src="assets/tech/react.svg" alt="" width="44" height="44" loading="lazy"><span>React Native</span><small>Mobile</small></li>
-            <li class="tech-item"><img src="assets/tech/python.svg" alt="" width="44" height="44" loading="lazy"><span>Python</span><small>Développement</small></li>
-            <li class="tech-item"><img src="assets/tech/php.svg" alt="" width="44" height="44" loading="lazy"><span>PHP</span><small>Développement</small></li>
-            <li class="tech-item"><img src="assets/tech/postgresql.svg" alt="" width="44" height="44" loading="lazy"><span>PostgreSQL</span><small>Données</small></li>
-            <li class="tech-item"><img src="assets/tech/mysql.svg" alt="" width="44" height="44" loading="lazy"><span>MySQL</span><small>Données</small></li>
-            <li class="tech-item"><img src="assets/tech/supabase.svg" alt="" width="44" height="44" loading="lazy"><span>Supabase</span><small>Données</small></li>
+            <li class="tech-item"><img src="assets/tech/jenkins.svg" alt="Logo Jenkins" width="44" height="44" loading="lazy"><span>Jenkins</span><small>DevSecOps</small></li>
+            <li class="tech-item"><img src="assets/tech/docker.svg" alt="Logo Docker" width="44" height="44" loading="lazy"><span>Docker</span><small>DevSecOps</small></li>
+            <li class="tech-item"><img src="assets/tech/kubernetes.svg" alt="Logo Kubernetes" width="44" height="44" loading="lazy"><span>Kubernetes</span><small>DevSecOps</small></li>
+            <li class="tech-item"><img src="assets/tech/argocd.svg" alt="Logo ArgoCD" width="44" height="44" loading="lazy"><span>ArgoCD</span><small>GitOps</small></li>
+            <li class="tech-item"><img src="assets/tech/githubactions.svg" alt="Logo GitHub Actions" width="44" height="44" loading="lazy"><span>GitHub Actions</span><small>CI/CD</small></li>
+            <li class="tech-item"><img src="assets/tech/git.svg" alt="Logo Git" width="44" height="44" loading="lazy"><span>Git</span><small>DevSecOps</small></li>
+            <li class="tech-item"><img src="assets/tech/linux.svg" alt="Logo Linux" width="44" height="44" loading="lazy"><span>Linux</span><small>Systèmes</small></li>
+            <li class="tech-item"><img src="assets/tech/amazonwebservices.svg" alt="Logo AWS" width="44" height="44" loading="lazy"><span>AWS</span><small>Cloud</small></li>
+            <li class="tech-item"><img src="assets/tech/azure.svg" alt="Logo Azure" width="44" height="44" loading="lazy"><span>Azure</span><small>Cloud</small></li>
+            <li class="tech-item"><img src="assets/tech/googlecloud.svg" alt="Logo Google Cloud" width="44" height="44" loading="lazy"><span>Google Cloud</span><small>Cloud</small></li>
+            <li class="tech-item"><img src="assets/tech/vercel.svg" alt="Logo Vercel" width="44" height="44" loading="lazy"><span>Vercel</span><small>Cloud</small></li>
+            <li class="tech-item"><img src="assets/tech/prometheus.svg" alt="Logo Prometheus" width="44" height="44" loading="lazy"><span>Prometheus</span><small>Observabilité</small></li>
+            <li class="tech-item"><img src="assets/tech/grafana.svg" alt="Logo Grafana" width="44" height="44" loading="lazy"><span>Grafana</span><small>Observabilité</small></li>
+            <li class="tech-item"><img src="assets/tech/java.svg" alt="Logo Java" width="44" height="44" loading="lazy"><span>Java</span><small>Développement</small></li>
+            <li class="tech-item"><img src="assets/tech/spring.svg" alt="Logo Spring Boot" width="44" height="44" loading="lazy"><span>Spring Boot</span><small>Développement</small></li>
+            <li class="tech-item"><img src="assets/tech/typescript.svg" alt="Logo TypeScript" width="44" height="44" loading="lazy"><span>TypeScript</span><small>Développement</small></li>
+            <li class="tech-item"><img src="assets/tech/react.svg" alt="Logo React" width="44" height="44" loading="lazy"><span>React</span><small>Développement</small></li>
+            <li class="tech-item"><img src="assets/tech/nextjs.svg" alt="Logo Next.js" width="44" height="44" loading="lazy"><span>Next.js</span><small>Développement</small></li>
+            <li class="tech-item"><img src="assets/tech/react.svg" alt="Logo React Native" width="44" height="44" loading="lazy"><span>React Native</span><small>Mobile</small></li>
+            <li class="tech-item"><img src="assets/tech/python.svg" alt="Logo Python" width="44" height="44" loading="lazy"><span>Python</span><small>Développement</small></li>
+            <li class="tech-item"><img src="assets/tech/php.svg" alt="Logo PHP" width="44" height="44" loading="lazy"><span>PHP</span><small>Développement</small></li>
+            <li class="tech-item"><img src="assets/tech/postgresql.svg" alt="Logo PostgreSQL" width="44" height="44" loading="lazy"><span>PostgreSQL</span><small>Données</small></li>
+            <li class="tech-item"><img src="assets/tech/mysql.svg" alt="Logo MySQL" width="44" height="44" loading="lazy"><span>MySQL</span><small>Données</small></li>
+            <li class="tech-item"><img src="assets/tech/supabase.svg" alt="Logo Supabase" width="44" height="44" loading="lazy"><span>Supabase</span><small>Données</small></li>
     </ul>
     <ul class="carousel-track" aria-hidden="true">
             <li class="tech-item"><img src="assets/tech/jenkins.svg" alt="" width="44" height="44" loading="lazy"><span>Jenkins</span><small>DevSecOps</small></li>

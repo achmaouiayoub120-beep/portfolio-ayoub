@@ -40,6 +40,23 @@
     window.addEventListener('scroll', onScroll, { passive: true });
   }
 
+  var caseStudy = document.querySelector('.case-study');
+  if (caseStudy) {
+    if (reduced || !('IntersectionObserver' in window)) {
+      caseStudy.classList.add('in');
+    } else {
+      var caseIo = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in');
+            caseIo.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      caseIo.observe(caseStudy);
+    }
+  }
+
   var items = document.querySelectorAll('.reveal');
   if (reduced || !('IntersectionObserver' in window)) {
     items.forEach(function (el) { el.classList.add('in'); });
