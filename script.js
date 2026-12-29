@@ -57,46 +57,36 @@
     }
   }
 
-  // Vidéos boucle background (hero + 04 À propos, même fichier) : téléchargées
-  // une seule fois en parts, un seul Blob partagé par les deux <video>.
+  // Vidéos boucle background (hero + 04 À propos) : fichiers directs
+  // WebM/MP4 (pas de Blob, bloqué par la CSP et fragile sur iOS).
   // Poster statique si reduced-motion / économie de données, pause hors viewport.
   var bgVideos = Array.prototype.slice.call(document.querySelectorAll('.bg-video'));
   if (bgVideos.length) {
     var saveData = navigator.connection && navigator.connection.saveData;
+    var playVideo = function (v) {
+      v.muted = true;
+      var pr = v.play();
+      if (pr) pr.catch(function () {});
+    };
+    var inView = function (v) {
+      var r = v.getBoundingClientRect();
+      return r.bottom > 0 && r.top < window.innerHeight;
+    };
     if (reduced || saveData) {
       bgVideos.forEach(function (v) { v.removeAttribute('autoplay'); v.pause(); });
     } else {
-      var first = bgVideos[0];
-      var useWebm = !!first.canPlayType('video/webm; codecs="vp9"');
-      var ext = useWebm ? 'webm' : 'mp4';
-      var count = parseInt(first.getAttribute('data-' + ext + '-parts'), 10);
-      var urls = [];
-      for (var i = 0; i < count; i++) {
-        urls.push('assets/transition-parts/transition.' + ext + '.' + (i < 10 ? '0' : '') + i);
-      }
-      var playVideo = function (v) { var pr = v.play(); if (pr) pr.catch(function () {}); };
-      var inView = function (v) {
-        var r = v.getBoundingClientRect();
-        return r.bottom > 0 && r.top < window.innerHeight;
-      };
-      Promise.all(urls.map(function (u) {
-        return fetch(u).then(function (r) {
-          if (!r.ok) throw new Error(u);
-          return r.arrayBuffer();
-        });
-      })).then(function (chunks) {
-        var blobUrl = URL.createObjectURL(new Blob(chunks, { type: 'video/' + ext }));
-        bgVideos.forEach(function (v) {
-          v.src = blobUrl;
-          // À propos démarre à mi-boucle : même vidéo, moment différent du hero.
-          if (v.id === 'about-video') {
-            v.addEventListener('loadedmetadata', function () {
-              if (v.duration && isFinite(v.duration)) v.currentTime = v.duration / 2;
-            }, { once: true });
-          }
+      bgVideos.forEach(function (v) {
+        v.muted = true;
+        if (v.id === 'about-video') {
+          v.addEventListener('loadedmetadata', function () {
+            if (v.duration && isFinite(v.duration)) v.currentTime = v.duration / 2;
+          }, { once: true });
+        }
+        v.addEventListener('canplay', function () {
           if (!document.hidden && inView(v)) playVideo(v);
         });
-      }).catch(function () { /* poster statique en secours */ });
+        if (!document.hidden && inView(v)) playVideo(v);
+      });
       if ('IntersectionObserver' in window) {
         var videoIo = new IntersectionObserver(function (entries) {
           entries.forEach(function (entry) {
